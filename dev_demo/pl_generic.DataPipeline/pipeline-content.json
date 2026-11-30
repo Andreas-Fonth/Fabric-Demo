@@ -1,0 +1,255 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[meta].[sp_LogEvent]",
+          "storedProcedureParameters": {
+            "EndTime": {
+              "value": "",
+              "type": "DateTime"
+            },
+            "ErrorMessage": {
+              "value": "",
+              "type": "String"
+            },
+            "EventType": {
+              "value": "'RUN_START'",
+              "type": "String"
+            },
+            "ExecutionID": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "LoadType": {
+              "value": "",
+              "type": "String"
+            },
+            "PipelineName": {
+              "value": "",
+              "type": "String"
+            },
+            "RowsAffected": {
+              "value": "",
+              "type": "Int64"
+            },
+            "StartTime": {
+              "value": "",
+              "type": "DateTime"
+            },
+            "Status": {
+              "value": "",
+              "type": "String"
+            },
+            "TargetSchema": {
+              "value": "",
+              "type": "String"
+            },
+            "TargetTable": {
+              "value": "",
+              "type": "String"
+            },
+            "UpdateIngestionColumn": {
+              "value": "",
+              "type": "Boolean"
+            }
+          }
+        },
+        "connectionSettings": {
+          "name": "wh_demo_04",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "fba79f73-3e18-a630-d241-0591d1e9312a",
+              "endpoint": "cj236xyunrauxajdvx7xxjfz6i-3pii7vg47jve5potxwjewwlwqe.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "externalReferences": {
+              "connection": "4fb51c59-b66c-4dc9-98ea-760e70ddc971"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sp_LogEvent",
+        "dependsOn": []
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "DataWarehouseSource",
+            "sqlReaderQuery": "SELECT [SourceTable]\nFROM [meta].[PipelineControl]\nWHERE [IsActive] = 1\n  AND [SourceTable] IN ('bom', 'pricing', 'input_prices')\nORDER BY [ID];",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "DataWarehouseTable",
+            "typeProperties": {
+              "schema": "meta",
+              "table": "PipelineControl"
+            },
+            "schema": [],
+            "connectionSettings": {
+              "name": "wh_demo_04",
+              "properties": {
+                "type": "DataWarehouse",
+                "typeProperties": {
+                  "artifactId": "fba79f73-3e18-a630-d241-0591d1e9312a",
+                  "endpoint": "cj236xyunrauxajdvx7xxjfz6i-3pii7vg47jve5potxwjewwlwqe.datawarehouse.fabric.microsoft.com",
+                  "workspaceId": "00000000-0000-0000-0000-000000000000"
+                },
+                "externalReferences": {
+                  "connection": "4fb51c59-b66c-4dc9-98ea-760e70ddc971"
+                },
+                "annotations": []
+              }
+            },
+            "annotations": []
+          },
+          "firstRowOnly": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "lkp_bom_et_al",
+        "description": "sucht gezielt nach Controlling Daten wie bom etc.",
+        "dependsOn": [
+          {
+            "activity": "sp_LogEvent",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "items": {
+            "value": "@activity('lkp_bom_et_al').output.value",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Copy",
+              "typeProperties": {
+                "source": {
+                  "type": "LakehouseTableSource",
+                  "datasetSettings": {
+                    "type": "LakehouseTable",
+                    "typeProperties": {
+                      "schema": {
+                        "value": "@item().SourceSchema",
+                        "type": "Expression"
+                      },
+                      "table": {
+                        "value": "@item().SourceTable",
+                        "type": "Expression"
+                      }
+                    },
+                    "schema": [],
+                    "connectionSettings": {
+                      "name": "lh_demo",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "artifactId": "405d4d91-239c-ac27-4907-39332e9b7f6e",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "rootFolder": "Tables"
+                        },
+                        "externalReferences": {
+                          "connection": "fbad8e00-bfd1-415a-a352-1c63e9ad5ef4"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "sink": {
+                  "type": "DataWarehouseSink",
+                  "allowCopyCommand": true,
+                  "copyCommandSettings": {},
+                  "writeBehavior": "Insert",
+                  "datasetSettings": {
+                    "type": "DataWarehouseTable",
+                    "typeProperties": {
+                      "schema": {
+                        "value": "@item().TargetSchema",
+                        "type": "Expression"
+                      },
+                      "table": {
+                        "value": "@item().TargetTable",
+                        "type": "Expression"
+                      }
+                    },
+                    "schema": [],
+                    "connectionSettings": {
+                      "name": "wh_demo_04",
+                      "properties": {
+                        "type": "DataWarehouse",
+                        "typeProperties": {
+                          "artifactId": "fba79f73-3e18-a630-d241-0591d1e9312a",
+                          "endpoint": "cj236xyunrauxajdvx7xxjfz6i-3pii7vg47jve5potxwjewwlwqe.datawarehouse.fabric.microsoft.com",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000"
+                        },
+                        "externalReferences": {
+                          "connection": "4fb51c59-b66c-4dc9-98ea-760e70ddc971"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "translator": {
+                  "type": "TabularTranslator",
+                  "typeConversion": true,
+                  "typeConversionSettings": {
+                    "allowDataTruncation": true,
+                    "treatBooleanAsNumber": false
+                  }
+                },
+                "enableStaging": true
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "BOM et al",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "BOM",
+        "description": "Abruf der Metadaten für BOM et al.",
+        "dependsOn": [
+          {
+            "activity": "lkp_bom_et_al",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

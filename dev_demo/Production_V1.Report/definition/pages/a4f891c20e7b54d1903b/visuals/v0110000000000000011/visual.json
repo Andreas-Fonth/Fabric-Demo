@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v0110000000000000011",
   "position": {
     "x": 40,
@@ -180,13 +180,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "steppedLayout": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             }
           }
         }
@@ -299,7 +292,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Management-Listenreport: Kategorie \u2192 Produkt \u2192 Kunde (Detailanalyse)'"
+                  "Value": "'Management-Listenreport: Kategorie → Produkt → Kunde (Detailanalyse)'"
                 }
               }
             }
