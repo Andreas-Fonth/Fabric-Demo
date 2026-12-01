@@ -2757,23 +2757,9 @@
         ]
       },
       {
-        "name": "Dim_BillOfMaterials",
-        "sourceLineageTag": "[stg].[Dim_BillOfMaterials]",
+        "name": "bom(3)",
+        "sourceLineageTag": "[stg].[bom]",
         "columns": [
-          {
-            "name": "ParentProductID",
-            "dataType": "string",
-            "sourceColumn": "ParentProductID",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ParentProductID",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
           {
             "name": "ComponentProductID",
             "dataType": "string",
@@ -2789,11 +2775,40 @@
             ]
           },
           {
-            "name": "QuantityPerUnit",
+            "name": "ParentProductID",
             "dataType": "string",
-            "sourceColumn": "QuantityPerUnit",
+            "sourceColumn": "ParentProductID",
             "sourceProviderType": "varchar",
+            "sourceLineageTag": "ParentProductID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "QuantityPerUnit",
+            "dataType": "int64",
+            "sourceColumn": "QuantityPerUnit",
+            "formatString": "0",
+            "sourceProviderType": "int",
             "sourceLineageTag": "QuantityPerUnit",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ScenarioVersion",
+            "dataType": "string",
+            "sourceColumn": "ScenarioVersion",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "ScenarioVersion",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -2818,9 +2833,10 @@
           },
           {
             "name": "ValidFrom",
-            "dataType": "string",
+            "dataType": "dateTime",
             "sourceColumn": "ValidFrom",
-            "sourceProviderType": "varchar",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
             "sourceLineageTag": "ValidFrom",
             "summarizeBy": "none",
             "annotations": [
@@ -2832,376 +2848,11 @@
           },
           {
             "name": "ValidTo",
-            "dataType": "string",
+            "dataType": "dateTime",
             "sourceColumn": "ValidTo",
-            "sourceProviderType": "varchar",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
             "sourceLineageTag": "ValidTo",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "ScenarioVersion",
-            "dataType": "string",
-            "sourceColumn": "ScenarioVersion",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ScenarioVersion",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          }
-        ],
-        "partitions": [
-          {
-            "name": "{{Partition_Name}}",
-            "mode": "directLake",
-            "source": {
-              "type": "entity",
-              "entityName": "Dim_BillOfMaterials",
-              "expressionSource": "DatabaseQuery",
-              "schemaName": "stg"
-            }
-          }
-        ],
-        "annotations": [
-          {
-            "name": "IsTableInBiModel",
-            "value": "False"
-          }
-        ]
-      },
-      {
-        "name": "Dim_PurchasePricing",
-        "sourceLineageTag": "[stg].[Dim_PurchasePricing]",
-        "columns": [
-          {
-            "name": "ComponentProductID",
-            "dataType": "string",
-            "sourceColumn": "ComponentProductID",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ComponentProductID",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "ComponentName",
-            "dataType": "string",
-            "sourceColumn": "ComponentName",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ComponentName",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "StandardPurchasePrice",
-            "dataType": "string",
-            "sourceColumn": "StandardPurchasePrice",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "StandardPurchasePrice",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "Currency",
-            "dataType": "string",
-            "sourceColumn": "Currency",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "Currency",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "ValidFrom",
-            "dataType": "string",
-            "sourceColumn": "ValidFrom",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ValidFrom",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "ValidTo",
-            "dataType": "string",
-            "sourceColumn": "ValidTo",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ValidTo",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "ScenarioVersion",
-            "dataType": "string",
-            "sourceColumn": "ScenarioVersion",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ScenarioVersion",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          }
-        ],
-        "partitions": [
-          {
-            "name": "{{Partition_Name}}",
-            "mode": "directLake",
-            "source": {
-              "type": "entity",
-              "entityName": "Dim_PurchasePricing",
-              "expressionSource": "DatabaseQuery",
-              "schemaName": "stg"
-            }
-          }
-        ],
-        "annotations": [
-          {
-            "name": "IsTableInBiModel",
-            "value": "False"
-          }
-        ]
-      },
-      {
-        "name": "Dim_SalesPricing",
-        "sourceLineageTag": "[stg].[Dim_SalesPricing]",
-        "columns": [
-          {
-            "name": "ParentProductID",
-            "dataType": "string",
-            "sourceColumn": "ParentProductID",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ParentProductID",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "ProductName",
-            "dataType": "string",
-            "sourceColumn": "ProductName",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ProductName",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "StandardSalesPrice",
-            "dataType": "string",
-            "sourceColumn": "StandardSalesPrice",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "StandardSalesPrice",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "Currency",
-            "dataType": "string",
-            "sourceColumn": "Currency",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "Currency",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "ValidFrom",
-            "dataType": "string",
-            "sourceColumn": "ValidFrom",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ValidFrom",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "ValidTo",
-            "dataType": "string",
-            "sourceColumn": "ValidTo",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ValidTo",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "ScenarioVersion",
-            "dataType": "string",
-            "sourceColumn": "ScenarioVersion",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ScenarioVersion",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          }
-        ],
-        "partitions": [
-          {
-            "name": "{{Partition_Name}}",
-            "mode": "directLake",
-            "source": {
-              "type": "entity",
-              "entityName": "Dim_SalesPricing",
-              "expressionSource": "DatabaseQuery",
-              "schemaName": "stg"
-            }
-          }
-        ],
-        "annotations": [
-          {
-            "name": "IsTableInBiModel",
-            "value": "False"
-          }
-        ]
-      },
-      {
-        "name": "bom(1)",
-        "sourceLineageTag": "[stg].[bom]",
-        "columns": [
-          {
-            "name": "ProductID",
-            "dataType": "string",
-            "sourceColumn": "ProductID",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "ProductID",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "PartID",
-            "dataType": "string",
-            "sourceColumn": "PartID",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "PartID",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "QuantityPerProduct",
-            "dataType": "string",
-            "sourceColumn": "QuantityPerProduct",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "QuantityPerProduct",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "Unit",
-            "dataType": "string",
-            "sourceColumn": "Unit",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "Unit",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "IngestionDateTime",
-            "dataType": "string",
-            "sourceColumn": "IngestionDateTime",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "IngestionDateTime",
-            "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
-          },
-          {
-            "name": "SourceFileName",
-            "dataType": "string",
-            "sourceColumn": "SourceFileName",
-            "sourceProviderType": "varchar",
-            "sourceLineageTag": "SourceFileName",
             "summarizeBy": "none",
             "annotations": [
               {
@@ -3424,6 +3075,90 @@
             "source": {
               "type": "entity",
               "entityName": "orders",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "stg"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "pricing(1)",
+        "sourceLineageTag": "[stg].[pricing]",
+        "columns": [
+          {
+            "name": "ComponentProductID",
+            "dataType": "string",
+            "sourceColumn": "ComponentProductID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "ComponentProductID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ScenarioPrice",
+            "dataType": "double",
+            "sourceColumn": "ScenarioPrice",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "ScenarioPrice",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "ScenarioVersion",
+            "dataType": "string",
+            "sourceColumn": "ScenarioVersion",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "ScenarioVersion",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ScenarioDescription",
+            "dataType": "string",
+            "sourceColumn": "ScenarioDescription",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "ScenarioDescription",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "pricing",
               "expressionSource": "DatabaseQuery",
               "schemaName": "stg"
             }

@@ -1,9 +1,10 @@
 CREATE TABLE [stg].[bom] (
 
-	[ProductID] varchar(8000) NULL, 
-	[PartID] varchar(8000) NULL, 
-	[QuantityPerProduct] varchar(8000) NULL, 
-	[Unit] varchar(8000) NULL, 
-	[IngestionDateTime] varchar(8000) NULL, 
-	[SourceFileName] varchar(255) NULL
+	[ComponentProductID] varchar(8000) NULL, 
+	[ParentProductID] varchar(8000) NULL, 
+	[QuantityPerUnit] int NULL, 
+	[ScenarioVersion] varchar(8000) NULL, 
+	[UnitOfMeasure] varchar(8000) NULL, 
+	[ValidFrom] date NULL, 
+	[ValidTo] date NULL
 );
