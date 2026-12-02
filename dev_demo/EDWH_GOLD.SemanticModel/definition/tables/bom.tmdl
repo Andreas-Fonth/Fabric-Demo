@@ -1,37 +1,47 @@
 table bom
-	lineageTag: 24c22d17-9901-4dcf-a488-9390b5f3fea3
-	sourceLineageTag: [dbo].[bom]
-
-	column ParentProductID
-		dataType: string
-		lineageTag: b420ee06-bfb3-4217-ad08-3e96bf1e55c8
-		sourceLineageTag: ParentProductID
-		summarizeBy: none
-		sourceColumn: ParentProductID
-
-		annotation SummarizationSetBy = Automatic
+	lineageTag: 8e027047-ff09-4299-a59d-3ddbb081930d
+	sourceLineageTag: [stg].[bom]
 
 	column ComponentProductID
 		dataType: string
-		lineageTag: c0f77db5-9bb6-476e-951d-4bcdf880abbf
+		lineageTag: b6f3dd58-8e99-4c55-aa3e-e0945c17381d
 		sourceLineageTag: ComponentProductID
 		summarizeBy: none
 		sourceColumn: ComponentProductID
 
 		annotation SummarizationSetBy = Automatic
 
-	column QuantityPerUnit
+	column ParentProductID
 		dataType: string
-		lineageTag: c4ff5714-664b-4aa1-8ffe-808b587e449e
-		sourceLineageTag: QuantityPerUnit
+		lineageTag: 4377b6e1-301d-4caa-84e6-39005802936e
+		sourceLineageTag: ParentProductID
 		summarizeBy: none
+		sourceColumn: ParentProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityPerUnit
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a336caf-c257-479c-bdef-0f5075dd3a8f
+		sourceLineageTag: QuantityPerUnit
+		summarizeBy: sum
 		sourceColumn: QuantityPerUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioVersion
+		dataType: string
+		lineageTag: 5e6a10ac-5792-4144-8c86-20d62ac3e32e
+		sourceLineageTag: ScenarioVersion
+		summarizeBy: none
+		sourceColumn: ScenarioVersion
 
 		annotation SummarizationSetBy = Automatic
 
 	column UnitOfMeasure
 		dataType: string
-		lineageTag: dfd5fd4e-f3a0-4b02-9895-593e61620e56
+		lineageTag: db9ff90c-a8bb-42ec-ac65-cd61cc3a034e
 		sourceLineageTag: UnitOfMeasure
 		summarizeBy: none
 		sourceColumn: UnitOfMeasure
@@ -39,8 +49,9 @@ table bom
 		annotation SummarizationSetBy = Automatic
 
 	column ValidFrom
-		dataType: string
-		lineageTag: bd48e966-2130-4b7b-8cd6-3fe0bc8e9e37
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5d0bb32e-7928-4153-b903-59265c614b75
 		sourceLineageTag: ValidFrom
 		summarizeBy: none
 		sourceColumn: ValidFrom
@@ -48,20 +59,12 @@ table bom
 		annotation SummarizationSetBy = Automatic
 
 	column ValidTo
-		dataType: string
-		lineageTag: 0d72ee7b-901a-491b-bc0a-a87bc1b5c726
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 02c669d4-7a36-44dd-b344-2c5d53e760b3
 		sourceLineageTag: ValidTo
 		summarizeBy: none
 		sourceColumn: ValidTo
-
-		annotation SummarizationSetBy = Automatic
-
-	column ScenarioVersion
-		dataType: string
-		lineageTag: be0fc135-94c9-4308-a28f-028e07a82735
-		sourceLineageTag: ScenarioVersion
-		summarizeBy: none
-		sourceColumn: ScenarioVersion
 
 		annotation SummarizationSetBy = Automatic
 
@@ -69,6 +72,6 @@ table bom
 		mode: directLake
 		source
 			entityName: bom
-			schemaName: dbo
-			expressionSource: 'DirectLake - lh_demo'
+			schemaName: stg
+			expressionSource: 'DirectLake - wh_demo'
 

@@ -20,32 +20,12 @@ relationship 7717cdff-cf92-eb63-45c9-3e82978a6840
 	fromColumn: FactSupplyChain.SupplierName
 	toColumn: DimSupplier.SupplierName
 
-relationship fccad0e5-5629-2890-ccdd-37a93deb75a1
-	fromColumn: FactOrders.ProductID
-	toColumn: Dim_SalesPricing.ParentProductID
-
-relationship 849768ec-91d8-6915-867f-15d77ec09325
-	fromColumn: FactSupplyChain.ProductID
-	toColumn: Dim_PurchasePricing.ComponentProductID
-
-relationship 5a708961-3ec0-dcd7-3242-3d0dfbe926f7
-	fromColumn: FactProduction.ProductID
-	toColumn: Dim_SalesPricing.ParentProductID
-
-relationship c2ed6afd-75f7-e03d-8aae-0ab7958acfd6
-	fromColumn: Dim_BillOfMaterials.ComponentProductID
-	toColumn: Dim_PurchasePricing.ComponentProductID
-
-relationship 6ecde398-1634-b8ab-914b-468486b4e1c5
-	fromColumn: Dim_BillOfMaterials.ParentProductID
-	toColumn: Dim_SalesPricing.ParentProductID
-
-relationship e67cbf23-2980-1bcc-f6d2-51fa55c2f185
-	fromColumn: inputpreise.ComponentProductID
-	toColumn: bom.ComponentProductID
-
-relationship b9539016-8be8-f9ba-e59c-856a70de8a21
-	toCardinality: many
+relationship dc29d845-50aa-5f07-1765-78019cde416f
 	fromColumn: FactOrders.ProductID
 	toColumn: bom.ParentProductID
+
+relationship 090b77a4-9692-97dc-b4e8-e49949a80b40
+	toCardinality: many
+	fromColumn: bom.ComponentProductID
+	toColumn: input_prices.ComponentProductID
 
