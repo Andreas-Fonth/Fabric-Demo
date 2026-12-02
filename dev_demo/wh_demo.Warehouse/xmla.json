@@ -2081,6 +2081,161 @@
         ]
       },
       {
+        "name": "sales_pricing",
+        "sourceLineageTag": "[gold].[sales_pricing]",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "product_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "category",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "model_name",
+            "dataType": "string",
+            "sourceColumn": "model_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "model_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "series",
+            "dataType": "string",
+            "sourceColumn": "series",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "series",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "frame_size",
+            "dataType": "string",
+            "sourceColumn": "frame_size",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "frame_size",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "color",
+            "dataType": "string",
+            "sourceColumn": "color",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "color",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "motor_assist",
+            "dataType": "string",
+            "sourceColumn": "motor_assist",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "motor_assist",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "base_price_eur",
+            "dataType": "double",
+            "sourceColumn": "base_price_eur",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "base_price_eur",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "stock_qty",
+            "dataType": "int64",
+            "sourceColumn": "stock_qty",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "stock_qty",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "sales_pricing",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "gold"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
         "name": "ExecutionRun",
         "sourceLineageTag": "[meta].[ExecutionRun]",
         "columns": [

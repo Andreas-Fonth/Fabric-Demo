@@ -18,7 +18,7 @@ ref table FactProduction
 ref table DimDate
 ref table DimSupplier
 ref table FactOrders
-ref table Dim_SalesPricing
 ref table bom
 ref table input_prices
+ref table sales_pricing
 

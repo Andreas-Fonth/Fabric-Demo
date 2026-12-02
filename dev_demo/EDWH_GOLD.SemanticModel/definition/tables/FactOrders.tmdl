@@ -6,7 +6,7 @@ table FactOrders
 			
 			SUMX(
 			    FactOrders,
-			    FactOrders[TotalQuantity] * RELATED(Dim_SalesPricing[StandardSalesPrice])
+			    FactOrders[TotalQuantity] * RELATED(sales_pricing[base_price_eur])
 			)
 		formatString: #,0
 		lineageTag: 03ec25f7-0981-462e-987f-3dbb29393bf2

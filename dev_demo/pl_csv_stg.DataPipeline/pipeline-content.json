@@ -26,7 +26,7 @@
                   "typeProperties": {
                     "artifactId": "58aebfb8-fbba-4664-b42d-e39de7fe64d4",
                     "workspaceId": "d48fd0db-fadc-4e6a-bdd3-bd924b597681",
-                    "rootFolder": "Tables"
+                    "rootFolder": "Files"
                   },
                   "externalReferences": {
                     "connection": "fbad8e00-bfd1-415a-a352-1c63e9ad5ef4"
@@ -193,9 +193,9 @@
                 "properties": {
                   "type": "Lakehouse",
                   "typeProperties": {
-                    "artifactId": "405d4d91-239c-ac27-4907-39332e9b7f6e",
-                    "workspaceId": "00000000-0000-0000-0000-000000000000",
-                    "rootFolder": "Tables"
+                    "artifactId": "58aebfb8-fbba-4664-b42d-e39de7fe64d4",
+                    "workspaceId": "d48fd0db-fadc-4e6a-bdd3-bd924b597681",
+                    "rootFolder": "Files"
                   },
                   "externalReferences": {
                     "connection": "fbad8e00-bfd1-415a-a352-1c63e9ad5ef4"
@@ -232,9 +232,9 @@
                 "properties": {
                   "type": "DataWarehouse",
                   "typeProperties": {
-                    "artifactId": "fba79f73-3e18-a630-d241-0591d1e9312a",
+                    "artifactId": "ce0a493b-7f62-4c13-bd57-4ea3d7643d6e",
                     "endpoint": "cj236xyunrauxajdvx7xxjfz6i-3pii7vg47jve5potxwjewwlwqe.datawarehouse.fabric.microsoft.com",
-                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                    "workspaceId": "d48fd0db-fadc-4e6a-bdd3-bd924b597681"
                   },
                   "externalReferences": {
                     "connection": "4fb51c59-b66c-4dc9-98ea-760e70ddc971"
@@ -394,6 +394,8 @@
           "secureOutput": false
         },
         "name": "supply_chain2stg",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
         "dependsOn": []
       },
       {
@@ -421,7 +423,7 @@
                   "typeProperties": {
                     "artifactId": "58aebfb8-fbba-4664-b42d-e39de7fe64d4",
                     "workspaceId": "d48fd0db-fadc-4e6a-bdd3-bd924b597681",
-                    "rootFolder": "Tables"
+                    "rootFolder": "Files"
                   },
                   "externalReferences": {
                     "connection": "fbad8e00-bfd1-415a-a352-1c63e9ad5ef4"
@@ -803,6 +805,26 @@
             ]
           }
         ]
+      },
+      {
+        "type": "InvokeCopyJob",
+        "typeProperties": {
+          "copyJobId": "27b7f64f-30fa-bd8f-4396-9caa7528d783",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "externalReferences": {
+          "connection": "5f582bda-c499-4015-9332-2f3273e8e679"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sales_prices_2_gold",
+        "description": "kopiert die csv-Datei sales_preise von lh files nach wh-goldd",
+        "dependsOn": []
       }
     ]
   }

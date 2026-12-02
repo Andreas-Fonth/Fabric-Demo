@@ -29,3 +29,7 @@ relationship 090b77a4-9692-97dc-b4e8-e49949a80b40
 	fromColumn: bom.ComponentProductID
 	toColumn: input_prices.ComponentProductID
 
+relationship e8e0b6d7-2dda-6bc5-2d89-029d56de0ab1
+	fromColumn: FactOrders.ProductID
+	toColumn: sales_pricing.product_id
+
