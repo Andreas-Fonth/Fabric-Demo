@@ -73,3 +73,5 @@ BEGIN
         );
     END
 END;
+
+GO

@@ -1,10 +1,12 @@
 CREATE TABLE [stg].[bom] (
-
-	[ComponentProductID] varchar(8000) NULL, 
-	[ParentProductID] varchar(8000) NULL, 
-	[QuantityPerUnit] int NULL, 
-	[ScenarioVersion] varchar(8000) NULL, 
-	[UnitOfMeasure] varchar(8000) NULL, 
-	[ValidFrom] date NULL, 
-	[ValidTo] date NULL
+    [ComponentProductID] VARCHAR (8000) NULL,
+    [ParentProductID]    VARCHAR (8000) NULL,
+    [QuantityPerUnit]    INT            NULL,
+    [ScenarioVersion]    VARCHAR (8000) NULL,
+    [UnitOfMeasure]      VARCHAR (8000) NULL,
+    [ValidFrom]          DATE           NULL,
+    [ValidTo]            DATE           NULL
 );
+
+
+GO

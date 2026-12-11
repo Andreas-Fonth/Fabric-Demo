@@ -44,3 +44,5 @@ BEGIN
       AND TRIM(bsc.[ShipmentID]) <> ''
       AND fsc.[ShipmentID] IS NULL; -- Upsert: Nur neue ShipmentIDs einfügen
 END;
+
+GO

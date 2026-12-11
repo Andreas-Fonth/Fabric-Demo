@@ -17,3 +17,5 @@ BEGIN
       AND (@LoadType IS NULL OR [LoadType] = @LoadType)
     ORDER BY [ID];
 END;
+
+GO
