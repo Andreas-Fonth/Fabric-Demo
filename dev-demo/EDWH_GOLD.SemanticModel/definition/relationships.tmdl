@@ -1,0 +1,35 @@
+relationship 9b69284c-487b-08fa-de82-4bf331f59df2
+	relyOnReferentialIntegrity
+	fromColumn: FactOrders.CustomerID
+	toColumn: DimCustomer.CustomerID
+
+relationship 4bf1c15f-d50d-ef80-aa65-eedc7cd6f466
+	relyOnReferentialIntegrity
+	fromColumn: FactOrders.OrderDateKey
+	toColumn: DimDate.DateKey
+
+relationship 66d3f22a-88ed-feef-b67b-28f146d2967f
+	fromColumn: FactProduction.ProductionDateKey
+	toColumn: DimDate.DateKey
+
+relationship 462823fc-aca0-f52a-8365-ba165c822374
+	fromColumn: FactSupplyChain.OrderDateKey
+	toColumn: DimDate.DateKey
+
+relationship 7717cdff-cf92-eb63-45c9-3e82978a6840
+	fromColumn: FactSupplyChain.SupplierName
+	toColumn: DimSupplier.SupplierName
+
+relationship dc29d845-50aa-5f07-1765-78019cde416f
+	fromColumn: FactOrders.ProductID
+	toColumn: bom.ParentProductID
+
+relationship 090b77a4-9692-97dc-b4e8-e49949a80b40
+	toCardinality: many
+	fromColumn: bom.ComponentProductID
+	toColumn: input_prices.ComponentProductID
+
+relationship e8e0b6d7-2dda-6bc5-2d89-029d56de0ab1
+	fromColumn: FactOrders.ProductID
+	toColumn: sales_pricing.product_id
+

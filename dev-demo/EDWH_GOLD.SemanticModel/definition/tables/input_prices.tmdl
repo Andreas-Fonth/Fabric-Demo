@@ -1,0 +1,49 @@
+table input_prices
+	lineageTag: c3def2f9-6d38-4822-9523-74b8d1d23d82
+	sourceLineageTag: [stg].[input_prices]
+
+	column ComponentProductID
+		dataType: string
+		lineageTag: 68424c79-605c-4204-96da-94cb0582da6c
+		sourceLineageTag: ComponentProductID
+		summarizeBy: none
+		sourceColumn: ComponentProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioPrice
+		dataType: double
+		lineageTag: d6e02119-4445-4f60-b9ad-c1bce26cc77b
+		sourceLineageTag: ScenarioPrice
+		summarizeBy: sum
+		sourceColumn: ScenarioPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ScenarioVersion
+		dataType: string
+		lineageTag: b2b06876-f48d-4263-87f3-0355edfe4da3
+		sourceLineageTag: ScenarioVersion
+		summarizeBy: none
+		sourceColumn: ScenarioVersion
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioDescription
+		dataType: string
+		lineageTag: d8579751-fe88-4678-bcf0-fad0522a4c94
+		sourceLineageTag: ScenarioDescription
+		summarizeBy: none
+		sourceColumn: ScenarioDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	partition input_prices = entity
+		mode: directLake
+		source
+			entityName: input_prices
+			schemaName: stg
+			expressionSource: 'DirectLake - wh_demo'
+
