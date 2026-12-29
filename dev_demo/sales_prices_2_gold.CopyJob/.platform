@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "CopyJob",
+    "displayName": "sales_prices_2_gold"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "27b7f64f-30fa-bd8f-4396-9caa7528d783"
+  }
+}
