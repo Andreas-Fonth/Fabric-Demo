@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "e4553e3f14b59848ec20",
   "displayName": "Seite 1",
   "displayOption": "FitToPage",
@@ -15,6 +15,26 @@
             }
           },
           "Property": "WarehouseName"
+        }
+      },
+      {
+        "Column": {
+          "Expression": {
+            "SourceRef": {
+              "Entity": "FactSupplyChain"
+            }
+          },
+          "Property": "OrderStatus"
+        }
+      },
+      {
+        "Column": {
+          "Expression": {
+            "SourceRef": {
+              "Entity": "sales_pricing"
+            }
+          },
+          "Property": "model_name"
         }
       },
       {
@@ -34,154 +54,6 @@
       }
     ],
     "visualContainerConfigurations": [
-      {
-        "name": "8a8868caf12328285319",
-        "fields": [
-          {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "FactSupplyChain"
-                }
-              },
-              "Property": "WarehouseName"
-            }
-          },
-          {
-            "Aggregation": {
-              "Expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactSupplyChain"
-                    }
-                  },
-                  "Property": "OrderedQuantity"
-                }
-              },
-              "Function": 0
-            }
-          }
-        ]
-      },
-      {
-        "name": "0b25de0a133a0f8c3864",
-        "fields": [
-          {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "FactSupplyChain"
-                }
-              },
-              "Property": "WarehouseName"
-            }
-          },
-          {
-            "Aggregation": {
-              "Expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactSupplyChain"
-                    }
-                  },
-                  "Property": "LeadTimeDays"
-                }
-              },
-              "Function": 0
-            }
-          }
-        ]
-      },
-      {
-        "name": "c304a11b572a15e1836b",
-        "fields": [
-          {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "FactSupplyChain"
-                }
-              },
-              "Property": "WarehouseName"
-            }
-          },
-          {
-            "Aggregation": {
-              "Expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactSupplyChain"
-                    }
-                  },
-                  "Property": "DelayDays"
-                }
-              },
-              "Function": 0
-            }
-          }
-        ]
-      },
-      {
-        "name": "5362f678a68f093afe65",
-        "fields": [
-          {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "FactSupplyChain"
-                }
-              },
-              "Property": "WarehouseName"
-            }
-          },
-          {
-            "Aggregation": {
-              "Expression": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactSupplyChain"
-                    }
-                  },
-                  "Property": "DeliveryDateKey"
-                }
-              },
-              "Function": 5
-            }
-          }
-        ]
-      },
-      {
-        "name": "589eb6b3282eaddc5489",
-        "fields": []
-      },
-      {
-        "name": "9ca5aa05d13e72eff050",
-        "fields": []
-      },
-      {
-        "name": "5933ec3720096e463adb",
-        "fields": []
-      },
-      {
-        "name": "9029d3df43f838e2cacc",
-        "fields": []
-      },
-      {
-        "name": "5e2bfd5d633437b4c0c7",
-        "fields": []
-      },
-      {
-        "name": "ff680f7fade5add31089",
-        "fields": []
-      },
-      {
-        "name": "65f05e85256ca0acb5b8",
-        "fields": []
-      },
       {
         "name": "33824458de3498df3ed5",
         "fields": [
@@ -243,8 +115,18 @@
         ]
       },
       {
-        "name": "3bb1c1ebdff675898df5",
+        "name": "ad56ee801b42009e3e11",
         "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactSupplyChain"
+                }
+              },
+              "Property": "WarehouseName"
+            }
+          },
           {
             "Aggregation": {
               "Expression": {
@@ -254,16 +136,208 @@
                       "Entity": "FactSupplyChain"
                     }
                   },
-                  "Property": "DeliveryDateKey"
+                  "Property": "OrderedQuantity"
                 }
               },
-              "Function": 5
+              "Function": 0
             }
           }
         ]
       },
       {
-        "name": "a14ce4ff62176e28ef28",
+        "name": "fa56574904adebe884e9",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactSupplyChain"
+                }
+              },
+              "Property": "OrderStatus"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSupplyChain"
+                    }
+                  },
+                  "Property": "OrderedQuantity"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "8c7ae7320d20546dc6c0",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactSupplyChain"
+                }
+              },
+              "Property": "ProductID"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSupplyChain"
+                    }
+                  },
+                  "Property": "OrderedQuantity"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "d994016d4d457d1eaa83",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactSupplyChain"
+                }
+              },
+              "Property": "WarehouseName"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSupplyChain"
+                    }
+                  },
+                  "Property": "LeadTimeDays"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "d1a6851d0c1b4bc7e66b",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactSupplyChain"
+                }
+              },
+              "Property": "WarehouseName"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSupplyChain"
+                    }
+                  },
+                  "Property": "DelayDays"
+                }
+              },
+              "Function": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "9ee2f9d08c174e604763",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "sales_pricing"
+                }
+              },
+              "Property": "model_name"
+            }
+          },
+          {
+            "Measure": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactOrders"
+                }
+              },
+              "Property": "Sales SPLY"
+            }
+          }
+        ]
+      },
+      {
+        "name": "68563c218d11588d591e",
+        "fields": []
+      },
+      {
+        "name": "639bd21f12e25645179a",
+        "fields": []
+      },
+      {
+        "name": "2b213b680d9a324e0770",
+        "fields": []
+      },
+      {
+        "name": "6f9adbf4d5522e136de0",
+        "fields": []
+      },
+      {
+        "name": "d2e56590b1e3e8a9e04e",
+        "fields": []
+      },
+      {
+        "name": "1fddc510c21b26955b2c",
+        "fields": []
+      },
+      {
+        "name": "a9b5921e20c113508b72",
+        "fields": []
+      },
+      {
+        "name": "ffd635e70485d10982c7",
+        "fields": []
+      },
+      {
+        "name": "541c869014021cae0810",
+        "fields": [
+          {
+            "Measure": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactOrders"
+                }
+              },
+              "Property": "Sales SPLY"
+            }
+          }
+        ]
+      },
+      {
+        "name": "01409b1fae90c063546e",
         "fields": []
       }
     ],
